@@ -1,9 +1,13 @@
-name: Build AP
+name: Build APK
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: dnevnik
 
 jobs:
   build:
@@ -41,4 +45,4 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app/build/outputs/apk/**/*.apk
+          path: dnevnik/app/build/outputs/apk/**/*.apk
